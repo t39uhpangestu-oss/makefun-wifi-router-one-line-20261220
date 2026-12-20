@@ -1,22 +1,23 @@
-from pathlib import Path
+import os
 
-CONFESSION = (
+TEXT = (
     "I die at the climax because your neighbor pays me in exposure "
     "to stream his 4K aquarium through your wall."
 )
 
 
-def main() -> None:
-    destinations = (Path("/output"), Path("output"))
-    for folder in destinations:
+def write_entry():
+    folders = ("/output", "output")
+    for folder in folders:
         try:
-            folder.mkdir(parents=True, exist_ok=True)
-            (folder / "entry.txt").write_text(CONFESSION, encoding="utf-8")
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
+                f.write(TEXT)
             return
         except OSError:
-            continue
+            pass
     raise RuntimeError("entry.txt could not be written")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
